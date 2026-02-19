@@ -5,9 +5,11 @@ import Image from "next/image"
 import { ArrowRight, Book, GraduationCap, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+
 export default function Hero() {
+    // Rebuild
     return (
-        <section className="relative overflow-hidden bg-background min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-24">
+        <section className="relative overflow-hidden bg-background flex items-center min-h-[calc(100vh-4rem)] py-8 md:py-0">
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-primary/10 to-transparent" />
                 <div className="absolute top-0 right-0 -mr-24 -mt-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
@@ -70,7 +72,7 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    <div className="relative mx-auto w-full max-w-[500px] lg:max-w-none">
+                    <div className="relative mx-auto w-full max-w-[400px] lg:max-w-[480px]">
                         <div className="relative aspect-square overflow-hidden rounded-xl shadow-2xl ring-1 ring-gray-900/10">
                             <Image
                                 src="/images/bookshelf.jpg"

@@ -131,7 +131,7 @@ export default function StudentLoginPage() {
                     </div>
 
                     <div className="text-center">
-                        <Link href="#" className="text-primary font-medium hover:underline">
+                        <Link href="/register/student" className="text-primary font-medium hover:underline">
                             Create Student Account
                         </Link>
                     </div>
