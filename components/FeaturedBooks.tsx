@@ -1,4 +1,7 @@
+'use client'
+
 import { ShoppingCart } from "lucide-react"
+import { useCart } from "@/context/CartContext"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 
@@ -40,6 +43,8 @@ const books = [
 ]
 
 export default function FeaturedBooks() {
+    const { addToCart } = useCart()
+
     return (
         <section className="py-16 md:py-24">
             <div className="container px-4 md:px-6 mx-auto">
@@ -94,7 +99,16 @@ export default function FeaturedBooks() {
                                 <div className="text-lg font-bold text-primary">
                                     ₦{book.price.toLocaleString()}
                                 </div>
-                                <Button size="sm" className="bg-primary hover:bg-primary/90 shadow-sm">
+                                <Button
+                                    size="sm"
+                                    className="bg-primary hover:bg-primary/90 shadow-sm"
+                                    onClick={() => addToCart({
+                                        id: book.id,
+                                        title: book.title,
+                                        price: book.price,
+                                        image: book.cover,
+                                    })}
+                                >
                                     <ShoppingCart className="mr-2 h-4 w-4" />
                                     Add
                                 </Button>
@@ -103,6 +117,6 @@ export default function FeaturedBooks() {
                     ))}
                 </div>
             </div>
-        </section>
+        </section >
     )
 }

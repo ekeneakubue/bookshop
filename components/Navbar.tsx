@@ -5,10 +5,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Search, ShoppingCart, User, Menu, X, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useCart } from '@/context/CartContext'
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false)
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
+    const { totalItems } = useCart()
 
     return (
         <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -51,13 +53,15 @@ export default function Navbar() {
                         </nav>
 
                         <div className="flex items-center gap-2">
-                            <Button variant="ghost" size="icon" className="relative hover:bg-muted/60">
-                                <ShoppingCart className="h-5 w-5" />
-                                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-secondary text-[10px] font-bold text-secondary-foreground shadow-sm">
-                                    0
-                                </span>
-                                <span className="sr-only">Cart</span>
-                            </Button>
+                            <Link href="/cart">
+                                <Button variant="ghost" size="icon" className="relative hover:bg-muted/60">
+                                    <ShoppingCart className="h-5 w-5" />
+                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-secondary text-[10px] font-bold text-secondary-foreground shadow-sm">
+                                        {totalItems}
+                                    </span>
+                                    <span className="sr-only">Cart</span>
+                                </Button>
+                            </Link>
 
                             <div className="relative">
                                 <Button
